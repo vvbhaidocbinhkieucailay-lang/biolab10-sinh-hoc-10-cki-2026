@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioLab 10 · Ôn tập Khoa học Cuối kỳ I — Sinh học 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- TOP TELEMETRY BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn mobile-menu-btn" id="btn-sidebar-toggle" aria-label="Mở menu">☰</button>
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M10 4c0 8 16 8 16 16s-16 8-16 12" stroke-linecap="round"/>
+          <path d="M26 4c0 8-16 8-16 16s16 8 16 12" stroke-linecap="round" opacity="0.65"/>
+          <line x1="12" y1="9" x2="24" y2="9"/><line x1="12" y1="18" x2="24" y2="18"/><line x1="12" y1="27" x2="24" y2="27"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">BioLab 10 <span class="badge-year">CKI 2026–2027</span></div>
+        <div class="brand-sub">Sinh học 10 (KNTT) · Bài 5–13 · 10 Tự luận &amp; 60+ Câu chuẩn Đặc tả</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="telemetry-pill" title="Tiến độ tổng thể">
+        <svg class="ring-svg" viewBox="0 0 36 36" width="28" height="28">
+          <circle class="ring-bg" cx="18" cy="18" r="14" />
+          <circle class="ring-fg" id="hdr-ring-fg" cx="18" cy="18" r="14" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+        </svg>
+        <div class="telemetry-text">
+          <span id="hdr-mastery">Tiến độ: 0%</span>
+          <small id="hdr-score">0 đúng · 0 XP</small>
+        </div>
+      </div>
+      <a class="chip-btn" href="downloads/Ho_so_du_an_BioLab10_Sinh_hoc_10_CKI_2026-2027.zip" download="Ho_so_du_an_BioLab10_Sinh_hoc_10_CKI_2026-2027.zip" title="Tải toàn bộ mã nguồn và hồ sơ dự án (.zip)">📦 Tải mã nguồn (.zip)</a>
+      <button class="chip-btn" id="btn-profile" title="Chọn hồ sơ lớp & số thứ tự">👤 Khách · Đổi hồ sơ</button>
+      <button class="icon-btn" id="btn-font-scale" title="Thay đổi cỡ chữ">Aa</button>
+      <button class="icon-btn" id="btn-theme-toggle" title="Chế độ Sáng / Tối">🌙</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- SCIENTIFIC SIDEBAR NAV -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng học phần">
+      <div class="nav-group-label">CHUẨN BỊ &amp; KIẾN THỨC</div>
+      <button class="nav-item active" data-tab="tab-dashboard">
+        <span class="nav-ico">📊</span>
+        <span class="nav-label">Tổng quan &amp; Ma trận</span>
+      </button>
+      <button class="nav-item" data-tab="tab-theory">
+        <span class="nav-ico">🧬</span>
+        <span class="nav-label">Lý thuyết &amp; Sơ đồ</span>
+      </button>
+      <button class="nav-item" data-tab="tab-biolab">
+        <span class="nav-ico">🔬</span>
+        <span class="nav-label">Phòng Thí nghiệm Ảo</span>
+        <span class="nav-pill">4 Lab</span>
+      </button>
+
+      <div class="nav-group-label">LUYỆN TẬP &amp; TỰ LUẬN</div>
+      <button class="nav-item" data-tab="tab-essays">
+        <span class="nav-ico">✍️</span>
+        <span class="nav-label">10 Câu Tự luận Tủ</span>
+        <span class="nav-pill accent" id="essay-badge">0/10</span>
+      </button>
+      <button class="nav-item" data-tab="tab-practice">
+        <span class="nav-ico">🎯</span>
+        <span class="nav-label">Ngân hàng Trắc nghiệm</span>
+        <span class="nav-pill">60+65</span>
+      </button>
+
+      <div class="nav-group-label">ĐÁNH GIÁ NĂNG LỰC</div>
+      <button class="nav-item" data-tab="tab-exam">
+        <span class="nav-ico">⏱️</span>
+        <span class="nav-label">Thi thử 45 phút</span>
+      </button>
+      <button class="nav-item" data-tab="tab-review">
+        <span class="nav-ico">📌</span>
+        <span class="nav-label">Câu sai &amp; Phân tích</span>
+        <span class="nav-pill danger zero" id="wrong-badge">0</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <div class="rank-card">
+          <div class="rank-title" id="sidebar-rank">🧪 Tập sự Lab</div>
+          <div class="rank-xp" id="sidebar-xp">0 XP tích lũy</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="workspace">
+      <!-- TAB 1: DASHBOARD & MATRIX -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">ÔN TẬP KHOA HỌC • CHUẨN MA TRẬN 2026–2027</div>
+            <h1>Làm chủ Sinh học 10 Cuối kỳ I trong một không gian thực nghiệm</h1>
+            <p>Tổng hợp đầy đủ <strong>10 câu Tự luận trọng tâm</strong> (cập nhật 12/12/2026), <strong>bộ 60 câu Nhiều lựa chọn theo 12 vị trí đặc tả</strong>, <strong>2 đề thi thử 45 phút</strong> và <strong>4 mô phỏng thí nghiệm tương tác</strong>.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="switchTab('tab-essays')">✍️ Ôn 10 câu Tự luận</button>
+              <button class="btn btn-secondary" onclick="switchTab('tab-biolab')">🔬 Vào Phòng Thí nghiệm Ảo</button>
+              <button class="btn btn-ghost" onclick="switchTab('tab-practice')">🎯 Luyện bộ 60 câu</button>
+              <button class="btn btn-ghost" onclick="switchTab('tab-exam')">⏱️ Thi thử 45 phút</button>
+              <a class="btn btn-ghost" href="downloads/Ho_so_du_an_BioLab10_Sinh_hoc_10_CKI_2026-2027.zip" download="Ho_so_du_an_BioLab10_Sinh_hoc_10_CKI_2026-2027.zip">📦 Tải Hồ sơ &amp; Mã nguồn (.zip)</a>
+            </div>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-tile">
+              <span class="metric-k">THỜI GIAN</span>
+              <span class="metric-v">45 phút</span>
+              <span class="metric-s">Thang điểm 10,0</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">MỨC ĐỘ ĐỀ</span>
+              <span class="metric-v">40 · 30 · 30</span>
+              <span class="metric-s">% NB · TH · VD</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">PHẦN I + II + III</span>
+              <span class="metric-v">7,0 điểm</span>
+              <span class="metric-s">12 MC · 2 Đ/S · 8 TLN</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-k">PHẦN IV TỰ LUẬN</span>
+              <span class="metric-v">3,0 điểm</span>
+              <span class="metric-s">3 câu (NB · TH · VD)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>📐 Phân bổ Ma trận Đề thi (Bài 5–13)</h2>
+              <button class="btn btn-sm btn-primary" onclick="openMatrixPractice()">Luyện 25 câu Đặc tả</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Chủ đề / Bài</th>
+                    <th>Tỉ lệ</th>
+                    <th>TNKQ</th>
+                    <th>Tự luận</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Bài 5–6</strong> · Phân tử sinh học (nhóm Bài 1–6)</td>
+                    <td><span class="mono">20%</span></td>
+                    <td>I.1–4 (3 NB, 1 TH)<br>III.1–4 (2 TH, 2 VD)</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bài 7</strong> · Tế bào nhân sơ</td>
+                    <td><span class="mono">15%</span></td>
+                    <td>I.5–6 (2 NB)</td>
+                    <td>Câu 1 (NB, 1đ)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bài 8–9</strong> · Tế bào nhân thực &amp; Quan sát</td>
+                    <td><span class="mono">25%</span></td>
+                    <td>I.7–8 (2 VD)<br>II.1 (1a NB, 1b TH, 1c–d VD)</td>
+                    <td>Câu 2 (TH, 1đ)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bài 10–11</strong> · Trao đổi chất &amp; Co nguyên sinh</td>
+                    <td><span class="mono">20%</span></td>
+                    <td>II.2 (2a NB, 2b TH, 2c–d VD)</td>
+                    <td>Câu 3 (VD, 1đ)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bài 12</strong> · Truyền tin tế bào</td>
+                    <td><span class="mono">5%</span></td>
+                    <td>I.9–10 (2 NB)</td>
+                    <td>—</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bài 13</strong> · Chuyển hóa năng lượng &amp; Enzyme</td>
+                    <td><span class="mono">15%</span></td>
+                    <td>I.11–12 (1 NB, 1 TH)<br>III.5–8 (2 NB, 2 TH)</td>
+                    <td>—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout info" style="margin-top:12px;">
+              <strong>Lưu ý đối chiếu Ma trận gốc:</strong> Bảng đặc tả ghi 8 câu nhiều lựa chọn NB (8 × 0,25 = 2,00đ) nhưng ô tổng cộng trong PDF gốc ghi 1,75đ. Trang ôn tập chấm theo đúng số câu thực tế (0,25đ/câu) để đảm bảo chuẩn 4,0 NB · 3,0 TH · 3,0 VD.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>✅ Checklist Năng lực Cốt lõi</h2>
+              <span class="pill-stat" id="chk-progress-pill">0/6 mục</span>
+            </div>
+            <p class="muted-sm">Đánh dấu từng chuyên đề sau khi em đã nắm vững sơ đồ và làm xong bài luyện.</p>
+            <div id="matrix-checklist" class="checklist-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: THEORY & INTERACTIVE CELL EXPLORER -->
+      <section id="tab-theory" class="tab-panel">
+        <div class="theory-layout">
+          <div class="theory-rail" id="theory-nav"></div>
+          <div class="theory-main">
+            <!-- Interactive Cell Hotspot Explorer -->
+            <div class="card" id="cell-explorer-card">
+              <div class="card-head">
+                <div>
+                  <h2>🔭 Khám phá Cấu trúc Tế bào Tương tác</h2>
+                  <p class="muted-sm" style="margin:2px 0 0;">Chạm vào từng thành phần trên mô hình khoa học để xem vai trò và từ khóa ghi điểm tự luận.</p>
+                </div>
+                <div class="segmented">
+                  <button class="seg-btn active" data-cell="prokaryote" onclick="setCellExplorer('prokaryote')">Tế bào Nhân sơ</button>
+                  <button class="seg-btn" data-cell="eukaryote" onclick="setCellExplorer('eukaryote')">Ti thể &amp; Lục lạp</button>
+                  <button class="seg-btn" data-cell="membrane" onclick="setCellExplorer('membrane')">Màng &amp; Cholesterol</button>
+                </div>
+              </div>
+              <div id="cell-explorer-stage" class="explorer-stage"></div>
+            </div>
+            <!-- Topic Theory Cards -->
+            <div id="theory-content"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: VIRTUAL BIOLAB SIMULATIONS & FLASHCARDS -->
+      <section id="tab-biolab" class="tab-panel">
+        <div class="lab-tabs-bar">
+          <button class="lab-tab-btn active" data-lab="lab-osmosis" onclick="switchLab('lab-osmosis')">💧 Lab 1: Thẩm thấu &amp; Co nguyên sinh</button>
+          <button class="lab-tab-btn" data-lab="lab-microscope" onclick="switchLab('lab-microscope')">🔬 Lab 2: Kính hiển vi &amp; Nhuộm Gram</button>
+          <button class="lab-tab-btn" data-lab="lab-enzyme" onclick="switchLab('lab-enzyme')">⚡ Lab 3: Động học Enzyme &amp; Biến tính</button>
+          <button class="lab-tab-btn" data-lab="lab-dna" onclick="switchLab('lab-dna')">🧬 Lab 4: Dấu vân tay DNA &amp; Khẩu phần</button>
+          <button class="lab-tab-btn" data-lab="lab-flashcards" onclick="switchLab('lab-flashcards')">🃏 18 Flashcard 3D</button>
+        </div>
+
+        <!-- LAB 1: OSMOSIS, PLASMOLYSIS, SALINITY & FERTILIZER -->
+        <div id="lab-osmosis" class="lab-pane active">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>💧 Mô phỏng Thẩm thấu, Co nguyên sinh &amp; Thực tiễn (Bài 10–11 · Câu 8, 9, 10)</h2>
+                <p class="muted-sm">Điều chỉnh nồng độ chất tan ngoại bào hoặc chọn trực tiếp 3 tình huống tự luận thực tiễn để quan sát biến đổi thể tích không bào và màng sinh chất.</p>
+              </div>
+              <div class="preset-row">
+                <button class="btn btn-sm" onclick="applyOsmosisPreset(10, 'normal')">💧 Nước tinh khiết (Nhược trương)</button>
+                <button class="btn btn-sm" onclick="applyOsmosisPreset(30, 'normal')">⚖️ Sinh lí 0,9% (Đẳng trương)</button>
+                <button class="btn btn-sm" onclick="applyOsmosisPreset(82, 'plum')">🍑 Ngâm mơ với đường (Câu 8)</button>
+                <button class="btn btn-sm" onclick="applyOsmosisPreset(76, 'fertilizer')">🌱 Bón quá nhiều phân (Câu 9)</button>
+                <button class="btn btn-sm" onclick="applyOsmosisPreset(88, 'salinity')">🌊 Đất xâm nhập mặn (Câu 10)</button>
+              </div>
+            </div>
+            <div class="lab-grid">
+              <div class="lab-controls-panel">
+                <label class="range-label" for="osm-slider">
+                  Nồng độ chất tan ngoại bào: <strong class="mono" id="osm-conc-val">30%</strong>
+                </label>
+                <input type="range" id="osm-slider" min="5" max="95" value="30" />
+                <div class="range-ticks"><span>Nhược trương (5%)</span><span>Đẳng trương (30%)</span><span>Ưu trương (95%)</span></div>
+
+                <div class="telemetry-box" id="osm-telemetry"></div>
+                <div class="callout" id="osm-explain"></div>
+              </div>
+              <div class="lab-visual-panel" id="osm-visual"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 2: VIRTUAL MICROSCOPE & GRAM STAIN -->
+        <div id="lab-microscope" class="lab-pane">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>🔬 Kính hiển vi Quang học &amp; Tiêu bản Thực hành (Bài 6, 7, 9, 11)</h2>
+                <p class="muted-sm">Thử chuyển vật kính <code>4× → 10× → 40×</code> khi mẫu lệch tâm, hoặc quan sát kết quả nhuộm Gram+ / Gram− và biểu bì hành tím.</p>
+              </div>
+            </div>
+            <div class="lab-grid">
+              <div class="lab-controls-panel">
+                <div class="control-block">
+                  <div class="control-title">1. Chọn tiêu bản quan sát</div>
+                  <div class="preset-row" id="scope-specimen-btns">
+                    <button class="btn btn-sm btn-primary" data-spec="onion" onclick="setMicroscopeSpec('onion')">🧅 Biểu bì hành tím</button>
+                    <button class="btn btn-sm" data-spec="gram" onclick="setMicroscopeSpec('gram')">🦠 Nhuộm Gram (+ / −)</button>
+                    <button class="btn btn-sm" data-spec="cheek" onclick="setMicroscopeSpec('cheek')">🔵 TB Niêm mạc miệng</button>
+                  </div>
+                </div>
+                <div class="control-block">
+                  <div class="control-title">2. Vật kính (Độ phóng đại thị kính 10×)</div>
+                  <div class="segmented" id="scope-obj-btns">
+                    <button class="seg-btn active" data-obj="4" onclick="setMicroscopeObj(4)">4× (40×)</button>
+                    <button class="seg-btn" data-obj="10" onclick="setMicroscopeObj(10)">10× (100×)</button>
+                    <button class="seg-btn" data-obj="40" onclick="setMicroscopeObj(40)">40× (400×)</button>
+                  </div>
+                </div>
+                <div class="control-block">
+                  <label class="range-label" for="scope-pan-x">Dịch chuyển bàn kính X (lệch tâm): <strong class="mono" id="scope-pan-val">0%</strong></label>
+                  <input type="range" id="scope-pan-x" min="-45" max="45" value="32" />
+                  <button class="btn btn-sm" onclick="centerMicroscopeSpecimen()" style="margin-top:6px;">🎯 Đưa mẫu vào giữa thị trường</button>
+                </div>
+                <div class="callout" id="scope-explain"></div>
+              </div>
+              <div class="lab-visual-panel" id="scope-visual"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 3: ENZYME KINETICS -->
+        <div id="tab-lab-enzyme-wrap"></div>
+        <div id="lab-enzyme" class="lab-pane">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>⚡ Động học Enzyme: Nhiệt độ, pH &amp; Bão hòa Cơ chất (Bài 13)</h2>
+                <p class="muted-sm">Thay đổi loại enzyme, nhiệt độ (°C), pH và nồng độ cơ chất [S] để quan sát đường cong tốc độ phản ứng theo thời gian thực.</p>
+              </div>
+              <div class="segmented" id="enz-type-btns">
+                <button class="seg-btn" data-enz="pepsin" onclick="setEnzymeType('pepsin')">Pepsin (pH tối ưu ~2)</button>
+                <button class="seg-btn active" data-enz="amylase" onclick="setEnzymeType('amylase')">Amylase (pH tối ưu ~7)</button>
+                <button class="seg-btn" data-enz="trypsin" onclick="setEnzymeType('trypsin')">Trypsin (pH tối ưu ~8)</button>
+              </div>
+            </div>
+            <div class="lab-grid">
+              <div class="lab-controls-panel">
+                <label class="range-label" for="enz-temp">Nhiệt độ môi trường: <strong class="mono" id="enz-temp-val">37 °C</strong></label>
+                <input type="range" id="enz-temp" min="0" max="85" value="37" />
+
+                <label class="range-label" for="enz-ph" style="margin-top:12px;">Độ pH môi trường: <strong class="mono" id="enz-ph-val">7.0</strong></label>
+                <input type="range" id="enz-ph" min="1" max="12" step="0.5" value="7" />
+
+                <label class="range-label" for="enz-sub" style="margin-top:12px;">Nồng độ cơ chất [S]: <strong class="mono" id="enz-sub-val">60%</strong></label>
+                <input type="range" id="enz-sub" min="5" max="100" value="60" />
+
+                <div class="telemetry-box" id="enz-telemetry"></div>
+                <div class="callout" id="enz-explain"></div>
+              </div>
+              <div class="lab-visual-panel">
+                <canvas id="enz-chart-canvas" width="520" height="270" style="width:100%;max-width:520px;height:auto;"></canvas>
+                <div id="enz-model-svg" style="width:100%;margin-top:10px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 4: DNA FINGERPRINT & NUTRITION -->
+        <div id="lab-dna" class="lab-pane">
+          <div class="grid-2">
+            <div class="card">
+              <h2>🧬 Thám tử Dấu vân tay DNA / Huyết thống (Bài 5–6 VD)</h2>
+              <p class="muted-sm">Quy tắc: Tại mỗi locus trên NST thường, Con nhận <strong>1 băng từ Mẹ</strong> và <strong>1 băng từ Cha</strong>. Hãy chọn ứng viên cha khớp ở tất cả các locus!</p>
+              <div id="dna-lab-stage"></div>
+            </div>
+            <div class="card">
+              <h2>🥗 Máy tính Khẩu phần Dinh dưỡng Hợp lí (Bài 5–6 VD)</h2>
+              <p class="muted-sm">Thử phối hợp thực phẩm để đạt đủ Protein (≥ 18 g), kiểm soát Lipid (≤ 10 g) và cân đối năng lượng.</p>
+              <div id="nutrition-lab-stage"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 5: 3D FLASHCARDS -->
+        <div id="lab-flashcards" class="tab-lab-fc lab-pane">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>🃏 Thẻ ghi nhớ 3D — 18 Khái niệm Cốt lõi</h2>
+                <p class="muted-sm">Chạm vào thẻ hoặc nhấn <code>Space</code> để lật. Dùng phím mũi tên <code>← / →</code> để chuyển thẻ.</p>
+              </div>
+              <span class="pill-stat" id="fc-progress-pill">Đã thuộc: 0/18</span>
+            </div>
+            <div class="filter-row" id="fc-topic-filter"></div>
+            <div class="flashcard-stage">
+              <div class="flashcard" id="fc-card" tabindex="0" role="button" aria-label="Lật thẻ ghi nhớ">
+                <div class="fc-face fc-front">
+                  <div class="fc-meta">
+                    <span class="tag tag-topic" id="fc-front-topic">Bài 5–6</span>
+                    <span class="mono muted-sm" id="fc-counter">1 / 18</span>
+                  </div>
+                  <div class="fc-main" id="fc-front-text"></div>
+                  <div class="fc-hint">👆 Chạm vào thẻ để xem đáp án chuẩn SGK</div>
+                </div>
+                <div class="fc-face fc-back">
+                  <div class="fc-meta">
+                    <span class="tag tag-th">Đáp án chuẩn</span>
+                    <span class="mono muted-sm" id="fc-status-text">Chưa thuộc</span>
+                  </div>
+                  <div class="fc-main" id="fc-back-text"></div>
+                  <div class="fc-hint">👆 Chạm lại để quay về câu hỏi</div>
+                </div>
+              </div>
+            </div>
+            <div class="fc-controls">
+              <button class="btn" id="fc-prev">⬅️ Thẻ trước</button>
+              <button class="btn btn-secondary" id="fc-need-review">🔁 Cần ôn lại</button>
+              <button class="btn btn-primary" id="fc-mastered">✅ Đã thuộc (+5 XP)</button>
+              <button class="btn" id="fc-next">Thẻ sau ➡️</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: 10 ESSAY QUESTIONS (UPDATED 12/12/2026) -->
+      <section id="tab-essays" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>✍️ 10 Câu Tự luận Trọng tâm Cuối kỳ I (Cập nhật 12/12/2026)</h2>
+              <p class="muted-sm">Chuẩn đáp án ngân hàng <code>NHCH SINH 10 - CK1 (2627)- DA_DIEUCHINH</code>. Mỗi câu gồm: <strong>Đáp án đủ ý</strong>, <strong>Từ khóa ghi nhớ</strong>, <strong>Khi làm bài</strong> và <strong>Trình tự viết kiểm tra từ khóa tự động</strong>.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button class="btn btn-sm" id="btn-toggle-all-essays" onclick="toggleEssayRecallMode()">👁️ Chế độ Ẩn đáp án (Tự nhẩm)</button>
+              <span class="pill-stat" id="essay-progress-pill">Đã thuộc: 0/10 câu</span>
+            </div>
+          </div>
+          <div class="essay-nav-pills" id="essay-nav-pills"></div>
+        </div>
+        <div id="essay-active-stage"></div>
+      </section>
+
+      <!-- TAB 5: PRACTICE ARENA (60 MCQs + 25 MATRIX + 65 TOPIC BANK) -->
+      <section id="tab-practice" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>🎯 Ngân hàng Luyện tập Trắc nghiệm</h2>
+              <p class="muted-sm">Chọn chế độ ôn tập: <strong>Bộ 60 câu (12 vị trí I.1–I.12)</strong>, <strong>25 câu Đặc tả</strong>, hoặc <strong>65 câu Luyện theo Bài (gồm Đúng/Sai &amp; Trả lời ngắn)</strong>.</p>
+            </div>
+            <div class="segmented" id="practice-mode-switch">
+              <button class="seg-btn active" data-pmode="review60" onclick="setPracticeMode('review60')">Bộ 60 câu (I.1–I.12)</button>
+              <button class="seg-btn" data-pmode="matrix25" onclick="setPracticeMode('matrix25')">25 câu Đặc tả</button>
+              <button class="seg-btn" data-pmode="bank65" onclick="setPracticeMode('bank65')">Luyện theo Bài (65)</button>
+            </div>
+          </div>
+
+          <div id="practice-filters" class="filter-bar"></div>
+          <div id="practice-summary" class="practice-summary-bar"></div>
+        </div>
+        <div id="practice-list"></div>
+      </section>
+
+      <!-- TAB 6: 45-MINUTE MOCK EXAM -->
+      <section id="tab-exam" class="tab-panel">
+        <div id="exam-lobby"></div>
+        <div id="exam-active" style="display:none;"></div>
+      </section>
+
+      <!-- TAB 7: ERROR NOTEBOOK & PROGRESS ANALYTICS -->
+      <section id="tab-review" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>📈 Phân tích Năng lực theo Chuyên đề</h2>
+              <button class="btn btn-sm" onclick="exportProgressJSON()">💾 Sao lưu JSON</button>
+            </div>
+            <div id="analytics-topics"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>🎯 Mức độ Nhận thức &amp; Lịch sử Thi thử</h2>
+              <button class="btn btn-sm btn-danger" onclick="confirmResetProgress()">🗑️ Đặt lại tiến độ</button>
+            </div>
+            <div id="analytics-levels"></div>
+            <h3 style="margin:16px 0 8px;font-size:0.95rem;">Lịch sử làm đề 45 phút</h3>
+            <div id="analytics-exams"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>📌 Sổ tay Câu làm sai</h2>
+              <p class="muted-sm">Các câu em làm sai ở phần Luyện tập hoặc Thi thử được tự động lưu tại đây để luyện lại.</p>
+            </div>
+            <button class="btn btn-sm btn-primary" id="btn-retry-all-wrong" onclick="clearFixedWrong()">🧹 Dọn các câu đã làm đúng lại</button>
+          </div>
+          <div id="wrong-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PROFILE MODAL (NON-BLOCKING, OPEN ON DEMAND) -->
+  <dialog id="profile-modal" class="app-modal">
+    <form method="dialog" id="profile-form" class="modal-card">
+      <div class="modal-head">
+        <h3>👤 Hồ sơ học tập cá nhân</h3>
+        <button type="button" class="icon-btn" onclick="closeProfileModal()">✕</button>
+      </div>
+      <p class="muted-sm">Tiến độ của em được lưu tự động trên trình duyệt theo từng hồ sơ (Khối lớp + Số thứ tự).</p>
+      <div class="form-grid">
+        <label>
+          <span>Lớp / Khối</span>
+          <select id="prof-cohort">
+            <option value="10A1">10A1</option><option value="10A2">10A2</option>
+            <option value="10A3">10A3</option><option value="10A4">10A4</option>
+            <option value="10A5">10A5</option><option value="10A6">10A6</option>
+            <option value="10A7">10A7</option><option value="10A8">10A8</option>
+            <option value="10A9">10A9</option><option value="10A10">10A10</option>
+            <option value="10A11">10A11</option><option value="10A12">10A12</option>
+            <option value="10A13">10A13</option>
+          </select>
+        </label>
+        <label>
+          <span>Số thứ tự (STT)</span>
+          <input type="number" id="prof-num" min="1" max="60" placeholder="VD: 15" required />
+        </label>
+      </div>
+      <div id="prof-error" class="error-text"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" onclick="useGuestProfile()">Dùng chế độ Khách</button>
+        <button type="submit" class="btn btn-primary">Lưu &amp; Chuyển hồ sơ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="app-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
